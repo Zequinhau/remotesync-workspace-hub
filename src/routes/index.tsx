@@ -27,6 +27,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const r = (n: number) => Math.round(n * 100) / 100;
+
 const FILES = [
   { ext: "PDF", hue: 25 }, { ext: "PNG", hue: 200 }, { ext: "JPG", hue: 330 },
   { ext: "XLSX", hue: 150 }, { ext: "DOCX", hue: 255 }, { ext: "ZIP", hue: 75 },
@@ -171,14 +173,14 @@ function Index() {
               <svg className="absolute inset-0 size-full" viewBox="0 0 400 400" aria-hidden="true">
                 {[0, 1, 2, 3, 4, 5].map((i) => {
                   const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-                  return <line key={i} x1={200} y1={200} x2={200 + Math.cos(a) * 150} y2={200 + Math.sin(a) * 150} stroke="var(--primary)" strokeOpacity=".4" strokeDasharray="4 6" />;
+                  return <line key={i} x1={200} y1={200} x2={r(200 + Math.cos(a) * 150)} y2={r(200 + Math.sin(a) * 150)} stroke="var(--primary)" strokeOpacity=".4" strokeDasharray="4 6" />;
                 })}
               </svg>
               {t.problem.sources.map((s, i) => {
                 const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
                 const Icon = [MessageSquare, Mail, FileText, FolderOpen, Folder, Wrench][i];
                 return (
-                  <div key={s} className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1" style={{ left: `${50 + Math.cos(a) * 37.5}%`, top: `${50 + Math.sin(a) * 37.5}%` }}>
+                  <div key={s} className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1" style={{ left: `${r(50 + Math.cos(a) * 37.5)}%`, top: `${r(50 + Math.sin(a) * 37.5)}%` }}>
                     <span className="grid size-12 place-items-center rounded-xl border border-border bg-card text-muted-foreground"><Icon size={20} /></span>
                     <span className="text-xs text-muted-foreground">{s}</span>
                   </div>
@@ -225,7 +227,7 @@ function Index() {
             {FILES.map((f, i) => {
               const a = (i / 6) * Math.PI * 2;
               return (
-                <div key={f.ext} className="converge absolute" style={{ "--x": `${Math.cos(a) * 160}px`, "--y": `${Math.sin(a) * 160}px`, animationDelay: `${i * 0.6}s` } as React.CSSProperties}>
+                <div key={f.ext} className="converge absolute" style={{ "--x": `${r(Math.cos(a) * 160)}px`, "--y": `${r(Math.sin(a) * 160)}px`, animationDelay: `${i * 0.6}s` } as React.CSSProperties}>
                   <FileChip {...f} />
                 </div>
               );
@@ -271,7 +273,7 @@ function Index() {
             </div>
             <div className="reveal relative mx-auto grid aspect-square w-full max-w-sm place-items-center" aria-hidden="true">
               {[100, 78, 56].map((s, i) => <div key={s} className="absolute rounded-full border border-primary/30" style={{ width: `${s}%`, height: `${s}%`, opacity: 0.5 + i * 0.2 }} />)}
-              {[0, 1, 2, 3].map((i) => <span key={i} className="absolute size-3 rounded-full bg-electric" style={{ left: `${50 + Math.cos(i * 1.57 + 0.6) * 39}%`, top: `${50 + Math.sin(i * 1.57 + 0.6) * 39}%` }} />)}
+              {[0, 1, 2, 3].map((i) => <span key={i} className="absolute size-3 rounded-full bg-electric" style={{ left: `${r(50 + Math.cos(i * 1.57 + 0.6) * 39)}%`, top: `${r(50 + Math.sin(i * 1.57 + 0.6) * 39)}%` }} />)}
               <div className="grid size-28 place-items-center rounded-3xl bg-gradient-brand text-primary-foreground shadow-glow"><ShieldCheck size={52} /></div>
             </div>
           </div>
