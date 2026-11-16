@@ -26,7 +26,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      const s: { lang?: Lang; mode?: Mode; accent?: Accent; scale?: number } = JSON.parse(localStorage.getItem(KEY) || "{}");
       if (s.lang) setLang(s.lang);
       if (s.mode) setMode(s.mode);
       if (s.accent) setAccent(s.accent);
