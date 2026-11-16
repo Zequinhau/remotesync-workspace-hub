@@ -26,7 +26,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      const s: { lang?: Lang; mode?: Mode; accent?: Accent; scale?: number } = JSON.parse(localStorage.getItem(KEY) || "{}");
       if (s.lang) setLang(s.lang);
       if (s.mode) setMode(s.mode);
       if (s.accent) setAccent(s.accent);
@@ -39,7 +39,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const h = document.documentElement;
     h.classList.toggle("light", mode === "light");
     h.classList.toggle("dark", mode === "dark");
-    h.dataset.accent = accent;
+    h.dataset["accent"] = accent;
     h.style.setProperty("--font-scale", String(scale));
     h.lang = lang === "pt" ? "pt-BR" : lang;
     if (loaded) localStorage.setItem(KEY, JSON.stringify({ lang, mode, accent, scale }));

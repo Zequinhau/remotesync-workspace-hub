@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- tsconfig: noUncheckedIndexedAccess is off — copy lives in tuple arrays in src/lib/i18n.ts indexed by position.
