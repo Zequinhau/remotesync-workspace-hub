@@ -1,5 +1,5 @@
-// All editable copy lives here. Download links: set DOWNLOAD_URL when official links exist.
-import appBundle from "@/assets/app-debug.aab.zip.asset.json";
+// All editable copy lives here.
+import appBundle from "@/assets/RemoteSync.apk.asset.json";
 
 export const CONTACT_EMAIL = "RemoteSync@gmail.com";
 export const DOWNLOAD_URL = appBundle.url;
