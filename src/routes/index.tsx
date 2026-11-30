@@ -6,7 +6,7 @@ import {
   Wrench, Sparkles, Search, ArrowRight, Plus, Minus, X, Check, Layers, Download, Target, Eye, Heart,
 } from "lucide-react";
 import { useSettings } from "@/lib/settings";
-import { CONTACT_EMAIL, DOWNLOAD_URL } from "@/lib/i18n";
+import { CONTACT_EMAIL, DOWNLOAD_URL, DOWNLOAD_FILENAME } from "@/lib/i18n";
 import { Header, Footer, BtnPrimary, BtnGhost, ColorPicker, useReveal } from "@/components/site/Shell";
 import { cn } from "@/lib/utils";
 
@@ -148,7 +148,7 @@ function Index() {
               </h1>
               <p className="mt-6 max-w-xl text-lg text-muted-foreground">{t.hero.p}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <BtnPrimary href={DOWNLOAD_URL}><Download size={18} />{t.nav.download}</BtnPrimary>
+                <BtnPrimary href={DOWNLOAD_URL} download={DOWNLOAD_FILENAME}><Download size={18} />{t.nav.download}</BtnPrimary>
                 <BtnGhost href="#plataforma">{t.hero.cta2}<ArrowRight size={18} /></BtnGhost>
               </div>
               <p className="mt-6 text-sm text-muted-foreground">{t.hero.info}</p>
@@ -326,7 +326,7 @@ function Index() {
             <div className="relative">
               <h2 className="mx-auto max-w-3xl text-3xl font-extrabold sm:text-5xl">{t.cta.title}</h2>
               <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">{t.cta.p}</p>
-              <a href={DOWNLOAD_URL} className="mt-8 inline-flex min-h-14 items-center gap-2 rounded-2xl bg-background px-8 py-4 text-lg font-extrabold text-foreground transition hover:-translate-y-0.5"><Download size={20} />{t.cta.btn}</a>
+              <a href={DOWNLOAD_URL} download={DOWNLOAD_FILENAME} className="mt-8 inline-flex min-h-14 items-center gap-2 rounded-2xl bg-background px-8 py-4 text-lg font-extrabold text-foreground transition hover:-translate-y-0.5"><Download size={20} />{t.cta.btn}</a>
               <p className="mt-4 text-sm opacity-80">{t.cta.note}</p>
             </div>
           </div>
@@ -357,7 +357,7 @@ function Index() {
             <h2 className="text-3xl font-extrabold sm:text-5xl">{t.final.title}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t.final.p}</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <BtnPrimary href={DOWNLOAD_URL}><Download size={18} />{t.nav.download}</BtnPrimary>
+              <BtnPrimary href={DOWNLOAD_URL} download={DOWNLOAD_FILENAME}><Download size={18} />{t.nav.download}</BtnPrimary>
               <BtnGhost href={`mailto:${CONTACT_EMAIL}`}><Mail size={18} />{t.final.talk}</BtnGhost>
             </div>
             <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 inline-block text-sm text-muted-foreground hover:text-primary">{CONTACT_EMAIL}</a>

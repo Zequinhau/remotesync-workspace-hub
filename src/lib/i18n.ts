@@ -1,6 +1,9 @@
 // All editable copy lives here. Download links: set DOWNLOAD_URL when official links exist.
+import appBundle from "@/assets/app-debug.aab.zip.asset.json";
+
 export const CONTACT_EMAIL = "RemoteSync@gmail.com";
-export const DOWNLOAD_URL = "#download"; // TODO: replace with official download link
+export const DOWNLOAD_URL = appBundle.url;
+export const DOWNLOAD_FILENAME = appBundle.original_filename;
 export const LOGIN_URL = "#"; // TODO: replace with official login link
 
 const pt = {

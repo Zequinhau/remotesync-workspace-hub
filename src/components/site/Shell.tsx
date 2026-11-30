@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Accessibility, Menu, Moon, Sun, X, Mail } from "lucide-react";
 import { useSettings, ACCENTS, FONT_SCALES, type Accent } from "@/lib/settings";
-import { LANGS, CONTACT_EMAIL, DOWNLOAD_URL, LOGIN_URL } from "@/lib/i18n";
+import { LANGS, CONTACT_EMAIL, DOWNLOAD_URL, DOWNLOAD_FILENAME, LOGIN_URL } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const ACCENT_SWATCH: Record<Accent, string> = {
@@ -33,16 +33,16 @@ export function Logo() {
   );
 }
 
-export function BtnPrimary({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+export function BtnPrimary({ href, children, className, download }: { href: string; children: React.ReactNode; className?: string; download?: string }) {
   return (
-    <a href={href} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-2.5 font-semibold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 hover:brightness-110", className)}>
+    <a href={href} download={download} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-2.5 font-semibold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 hover:brightness-110", className)}>
       {children}
     </a>
   );
 }
-export function BtnGhost({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+export function BtnGhost({ href, children, className, download }: { href: string; children: React.ReactNode; className?: string; download?: string }) {
   return (
-    <a href={href} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card/40 px-5 py-2.5 font-semibold transition hover:-translate-y-0.5 hover:border-primary/60", className)}>
+    <a href={href} download={download} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card/40 px-5 py-2.5 font-semibold transition hover:-translate-y-0.5 hover:border-primary/60", className)}>
       {children}
     </a>
   );
@@ -138,7 +138,7 @@ export function Header() {
             {a11y && <A11yPanel onClose={() => setA11y(false)} />}
           </div>
           <a href={LOGIN_URL} className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold hover:bg-muted sm:inline-flex">{t.nav.login}</a>
-          <BtnPrimary href={DOWNLOAD_URL} className="hidden text-sm sm:inline-flex">{t.nav.download}</BtnPrimary>
+          <BtnPrimary href={DOWNLOAD_URL} download={DOWNLOAD_FILENAME} className="hidden text-sm sm:inline-flex">{t.nav.download}</BtnPrimary>
           <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? t.nav.close : t.nav.menu} className="grid size-11 place-items-center rounded-xl border border-border xl:hidden">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -151,7 +151,7 @@ export function Header() {
             <Link to="/equipe" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium hover:bg-muted">{t.nav.team}</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <BtnGhost href={LOGIN_URL}>{t.nav.login}</BtnGhost>
-              <BtnPrimary href={DOWNLOAD_URL}>{t.nav.download}</BtnPrimary>
+              <BtnPrimary href={DOWNLOAD_URL} download={DOWNLOAD_FILENAME}>{t.nav.download}</BtnPrimary>
             </div>
           </div>
         </nav>
