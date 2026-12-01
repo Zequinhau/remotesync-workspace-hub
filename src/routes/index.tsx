@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Home, MessageSquare, Users, Folder, Briefcase, Bell, User, Paperclip, Send, CheckCheck, Hash,
   MessagesSquare, FileText, Network, Building2, Crown, LayoutGrid, Zap, ShieldCheck, Mail, FolderOpen,
   Wrench, Sparkles, Search, ArrowRight, Plus, Minus, X, Check, Layers, Download, Target, Eye, Heart,
+  TriangleAlert, Cpu,
 } from "lucide-react";
 import { useSettings } from "@/lib/settings";
 import { CONTACT_EMAIL, DOWNLOAD_URL, DOWNLOAD_FILENAME } from "@/lib/i18n";
-import { Header, Footer, BtnPrimary, BtnGhost, ColorPicker, useReveal } from "@/components/site/Shell";
+import { Header, Footer, BtnPrimary, BtnGhost, ColorPicker, useReveal, BTN_GHOST } from "@/components/site/Shell";
 import { cn } from "@/lib/utils";
 
 const TITLE = "RemoteSync App | Comunicação eficiente em um só lugar";
@@ -248,6 +249,29 @@ function Index() {
             <SectionHead title={t.feat.title} />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {t.feat.cards.map(([a, b], i) => <Card key={a} icon={[MessagesSquare, FileText, LayoutGrid, Network, Briefcase, Building2][i]} title={a} text={b} i={i} />)}
+            </div>
+          </div>
+        </section>
+
+        {/* PROJECT */}
+        <section id="projeto" className="border-y border-border bg-surface">
+          <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
+            <SectionHead eyebrow={t.proj.eyebrow} title={t.proj.title} p={t.proj.p} />
+            <div className="grid gap-5 md:grid-cols-3">
+              {t.proj.items.map(([a, b, c, h], i) => {
+                const Icon = [Target, TriangleAlert, Cpu][i];
+                return (
+                  <div key={a} className="reveal group flex flex-col rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow" style={{ transitionDelay: `${i * 60}ms` }}>
+                    <span className="mb-4 grid size-11 place-items-center rounded-xl bg-accent text-accent-foreground transition group-hover:bg-gradient-brand group-hover:text-primary-foreground"><Icon size={20} /></span>
+                    <h3 className="mb-1.5 text-lg font-semibold">{a}</h3>
+                    <p className="mb-5 text-sm text-muted-foreground">{b}</p>
+                    <Link to="/projeto" hash={h} className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">{c}<ArrowRight size={16} /></Link>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="reveal mt-10 text-center">
+              <Link to="/projeto" className={cn(BTN_GHOST)}>{t.proj.btn}<ArrowRight size={18} /></Link>
             </div>
           </div>
         </section>

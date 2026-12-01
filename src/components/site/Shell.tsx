@@ -40,9 +40,11 @@ export function BtnPrimary({ href, children, className, download }: { href: stri
     </a>
   );
 }
+export const BTN_GHOST = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card/40 px-5 py-2.5 font-semibold transition hover:-translate-y-0.5 hover:border-primary/60";
+
 export function BtnGhost({ href, children, className, download }: { href: string; children: React.ReactNode; className?: string; download?: string }) {
   return (
-    <a href={href} download={download} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card/40 px-5 py-2.5 font-semibold transition hover:-translate-y-0.5 hover:border-primary/60", className)}>
+    <a href={href} download={download} className={cn(BTN_GHOST, className)}>
       {children}
     </a>
   );
@@ -128,6 +130,7 @@ export function Header() {
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-1 xl:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground">{l}</a>)}
+          <Link to="/projeto" className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground" activeProps={{ className: "text-foreground" }}>{t.nav.project}</Link>
           <Link to="/equipe" className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground" activeProps={{ className: "text-foreground" }}>{t.nav.team}</Link>
         </nav>
         <div className="flex items-center gap-2">
@@ -148,6 +151,7 @@ export function Header() {
         <nav aria-label="Mobile" className="glass border-t border-border xl:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
             {links.map(([h, l]) => <a key={h} href={h} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium hover:bg-muted">{l}</a>)}
+            <Link to="/projeto" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium hover:bg-muted">{t.nav.project}</Link>
             <Link to="/equipe" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium hover:bg-muted">{t.nav.team}</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <BtnGhost href={LOGIN_URL}>{t.nav.login}</BtnGhost>
@@ -162,7 +166,7 @@ export function Header() {
 
 export function Footer() {
   const { t } = useSettings();
-  const hrefs = [["/#recursos", "/#plataforma", "/#documentos", "/#freelancers"], ["/#quem-somos", "/#quem-somos", "/#quem-somos", "/#quem-somos", "/equipe"], ["/#faq", `mailto:${CONTACT_EMAIL}`], ["#", "#"]];
+  const hrefs = [["/#recursos", "/#plataforma", "/#documentos", "/#freelancers"], ["/#quem-somos", "/#quem-somos", "/#quem-somos", "/#quem-somos", "/equipe", "/projeto"], ["/#faq", `mailto:${CONTACT_EMAIL}`], ["#", "#"]];
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(4,1fr)]">
