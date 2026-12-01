@@ -257,6 +257,10 @@ function Index() {
         <section id="projeto" className="border-y border-border bg-surface">
           <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
             <SectionHead eyebrow={t.proj.eyebrow} title={t.proj.title} p={t.proj.p} />
+            <div className="reveal mx-auto mb-10 max-w-3xl rounded-2xl border border-primary/40 bg-accent p-6 sm:p-7">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{t.proj.idea.label}</p>
+              <p className="mt-2 text-lg font-semibold leading-relaxed text-accent-foreground">{t.proj.idea.text}</p>
+            </div>
             <div className="grid gap-5 md:grid-cols-3">
               {t.proj.items.map(([a, b, c, h], i) => {
                 const Icon = [Target, TriangleAlert, Cpu][i];

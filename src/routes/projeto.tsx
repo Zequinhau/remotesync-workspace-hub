@@ -56,6 +56,11 @@ function Project() {
             <p className="mt-4 text-lg text-muted-foreground">{t.proj.p}</p>
           </div>
 
+          <div className="reveal mb-10 rounded-3xl border border-primary/40 bg-accent p-7 sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{t.proj.idea.label}</p>
+            <p className="mt-3 text-xl font-semibold leading-relaxed text-accent-foreground sm:text-2xl">{t.proj.idea.text}</p>
+          </div>
+
           <div className="space-y-5">
             <Block i={0} title={t.proj.objetivo.title} text={t.proj.objetivo.text} />
             <Block i={1} title={t.proj.problema.title} text={t.proj.problema.text} />
